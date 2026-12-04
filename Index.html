@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CUT CLUB // Barbearia Urbana & Cultura</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBlue: '#145CFF',
+                        brandYellow: '#FFD600',
+                        brandDark: '#111111',
+                        brandCard: '#1A1A1A',
+                        brandBorder: '#2A2A2A',
+                    },
+                    fontFamily: {
+                        bebas: ['"Bebas Neue"', 'sans-serif'],
+                        sans: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 20px rgba(20, 92, 255, 0.4)',
+                        'neon-yellow': '0 0 20px rgba(255, 214, 0, 0.4)',
+                        'sharp-yellow': '6px 6px 0px #FFD600',
+                        'sharp-blue': '6px 6px 0px #145CFF',
+                        'sharp-white': '6px 6px 0px #FFFFFF',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #145CFF;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFD600;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: 200%;
+            animation: marquee 20s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(26, 26, 26, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Grid Pattern Overlay */
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(20, 92, 255, 0.15) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-brandDark text-white font-sans selection:bg-brandYellow selection:text-black overflow-x-hidden">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-brandYellow text-black py-1.5 px-4 text-xs font-bold uppercase tracking-widest overflow-hidden border-b border-black">
+        <div class="animate-marquee whitespace-nowrap flex items-center gap-8">
+            <span>⚡ DEGRADÊS IMPECÁVEIS • BARBAS ALINHADAS • CULTURA URBANA • BARBA COM TOALHA QUENTE</span>
+            <span>⚡ ATENDIMENTO SEM AGENDAMENTO EM SOHO, NOVA YORK</span>
+            <span>⚡ GANHE 10% DE DESCONTO NA PRIMEIRA VISITA COM O CÓDIGO: PRIMEIROCORTE</span>
+            <span>⚡ DEGRADÊS IMPECÁVEIS • BARBAS ALINHADAS • CULTURA URBANA • BARBA COM TOALHA QUENTE</span>
+            <span>⚡ ATENDIMENTO SEM AGENDAMENTO EM SOHO, NOVA YORK</span>
+            <span>⚡ GANHE 10% DE DESCONTO NA PRIMEIRA VISITA COM O CÓDIGO: PRIMEIROCORTE</span>
+        </div>
+    </div>
+
+    <!-- MAIN STICKY NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-brandDark/90 backdrop-blur-md border-b border-brandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="bg-brandBlue text-white p-2 font-bebas text-2xl group-hover:bg-brandYellow group-hover:text-black transition-colors duration-300 transform -skew-x-12">
+                    TC
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bebas text-2xl sm:text-3xl tracking-wider leading-none">THE CUT CLUB</span>
+                    <span class="text-[10px] tracking-[0.2em] text-brandYellow uppercase font-semibold">Barbearia Urbana // Nova York</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wider uppercase">
+                <a href="#hero" class="hover:text-brandYellow transition-colors">Início</a>
+                <a href="#builder" class="text-brandYellow flex items-center gap-1.5 hover:brightness-110">
+                    <i class="fa-solid fa-scissors"></i> Personalizar
+                </a>
+                <a href="#services" class="hover:text-brandYellow transition-colors">Serviços</a>
+                <a href="#barbers" class="hover:text-brandYellow transition-colors">Barbeiros</a>
+                <a href="#gallery" class="hover:text-brandYellow transition-colors">Galeria</a>
+                <a href="#reviews" class="hover:text-brandYellow transition-colors">Avaliações</a>
+                <a href="#location" class="hover:text-brandYellow transition-colors">Localização</a>
+            </nav>
+
+            <!-- Header CTA & Status -->
+            <div class="hidden lg:flex items-center gap-4">
+                <div id="header-status-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 border border-green-500/30 bg-green-500/10 text-green-400">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span>
+                    <span>ABERTO AGORA</span>
+                </div>
+                <a href="#builder" class="bg-brandYellow hover:bg-yellow-400 text-black font-bebas text-xl px-6 py-2.5 uppercase tracking-wider transform -skew-x-6 hover:skew-x-0 transition-all duration-200 shadow-sharp-blue active:translate-x-1 active:translate-y-1">
+                    MONTE SEU CORTE
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-2xl text-white focus:outline-none p-2">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-brandCard border-b border-brandBorder px-6 py-6 flex flex-col gap-4 uppercase font-semibold text-sm">
+            <a href="#hero" class="mobile-link hover:text-brandYellow">Início</a>
+            <a href="#builder" class="mobile-link text-brandYellow flex items-center gap-2">
+                <i class="fa-solid fa-scissors"></i> Monte seu corte (Personalize seu pedido)
+            </a>
+            <a href="#services" class="mobile-link hover:text-brandYellow">Serviços e preços</a>
+            <a href="#barbers" class="mobile-link hover:text-brandYellow">Barbeiros profissionais</a>
+            <a href="#gallery" class="mobile-link hover:text-brandYellow">Galeria</a>
+            <a href="#reviews" class="mobile-link hover:text-brandYellow">Avaliações</a>
+            <a href="#location" class="mobile-link hover:text-brandYellow">Localização e horários</a>
+            <a href="#builder" class="mobile-link bg-brandYellow text-black font-bebas text-center py-3 text-xl tracking-wider mt-2">
+                MONTE SEU CORTE AGORA
+            </a>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section id="hero" class="relative min-h-[calc(100vh-5rem)] flex items-center bg-grid-pattern overflow-hidden py-12 lg:py-20">
+        <!-- Background Accent Blurs -->
+        <div class="absolute top-1/4 -left-20 w-96 h-96 bg-brandBlue/30 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 right-0 w-96 h-96 bg-brandYellow/15 rounded-full blur-[140px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Text Column -->
+            <div class="lg:col-span-7 flex flex-col items-start space-y-6">
+                <!-- Tag -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-brandBlue/10 border border-brandBlue text-brandBlue font-mono text-xs uppercase tracking-widest font-bold">
+                    <i class="fa-solid fa-bolt text-brandYellow"></i> Estilo urbano • Excelência em barbearia
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-bebas text-6xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[0.88] tracking-tight uppercase">
+                    SEU ESTILO.<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandYellow via-white to-brandBlue">
+                        SUAS REGRAS.
+                    </span>
+                </h1>
+
+                <!-- Subtitle -->
+                <p class="text-gray-300 text-lg sm:text-xl max-w-xl font-normal leading-relaxed">
+                    Cortes premium. Degradês impecáveis. Sem concessões. Conheça uma barbearia urbana de referência, onde a cultura hip-hop encontra a precisão de profissionais especializados.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-2">
+                    <a href="#builder" class="bg-brandYellow hover:bg-yellow-300 text-black font-bebas text-2xl px-8 py-4 text-center tracking-wider uppercase transition-all transform hover:-translate-y-1 shadow-sharp-blue">
+                        MONTE SEU CORTE <i class="fa-solid fa-arrow-right ml-2 text-lg"></i>
+                    </a>
+                    <a href="#services" class="border-2 border-white hover:border-brandYellow hover:text-brandYellow font-bebas text-2xl px-8 py-4 text-center tracking-wider uppercase transition-all">
+                        CONHEÇA OS SERVIÇOS
+                    </a>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="pt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 w-full border-t border-brandBorder/80">
+                    <div>
+                        <div class="text-brandYellow font-bebas text-3xl">4.9 ★</div>
+                        <div class="text-xs text-gray-400 font-medium uppercase">Mais de 1.200 avaliações</div>
+                    </div>
+                    <div>
+                        <div class="text-white font-bebas text-3xl">PROFISSIONAIS</div>
+                        <div class="text-xs text-gray-400 font-medium uppercase">Barbeiros licenciados</div>
+                    </div>
+                    <div>
+                        <div class="text-brandBlue font-bebas text-3xl">CLIMA DE NOVA YORK</div>
+                        <div class="text-xs text-gray-400 font-medium uppercase">PS5 e espaço lounge</div>
+                    </div>
+                    <div>
+                        <div class="text-white font-bebas text-3xl">SEM AGENDAMENTO</div>
+                        <div class="text-xs text-gray-400 font-medium uppercase">Atendimento diário</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image Showcase -->
+            <div class="lg:col-span-5 relative">
+                <div class="relative mx-auto max-w-md lg:max-w-none">
+                    <!-- Geometric Frame Effects -->
+                    <div class="absolute -inset-4 border-2 border-brandBlue/40 translate-x-3 translate-y-3 pointer-events-none"></div>
+                    <div class="absolute -inset-4 border-2 border-brandYellow/40 -translate-x-3 -translate-y-3 pointer-events-none"></div>
+                    
+                    <!-- Main Hero Image -->
+                    <div class="relative overflow-hidden border-2 border-brandBorder bg-brandCard shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1000&q=80" 
+                             alt="Barbeiro em atendimento" 
+                             class="w-full h-[480px] sm:h-[560px] object-cover object-center filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+
+                        <!-- Badge on image -->
+                        <div class="absolute bottom-6 left-6 right-6 p-4 glass-panel border-l-4 border-brandYellow">
+                            <p class="font-bebas text-xl text-brandYellow tracking-wide">DEGRADÊ EXCLUSIVO E DESIGN DE BARBA</p>
+                            <p class="text-xs text-gray-300 font-mono">Por Alex "The Fade God" • Unidade Soho</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE ORDER BUILDER -->
+    <section id="builder" class="py-20 bg-black relative border-t border-b border-brandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-block bg-brandYellow text-black font-bebas text-lg px-4 py-1 uppercase tracking-widest mb-3 transform -skew-x-12">
+                    LABORATÓRIO DE PERSONALIZAÇÃO
+                </div>
+                <h2 class="font-bebas text-5xl sm:text-6xl tracking-tight uppercase">
+                    MONTE SEU <span class="text-brandBlue">CORTE PERSONALIZADO</span>
+                </h2>
+                <p class="text-gray-400 text-sm sm:text-base mt-2">
+                    Personalize cada detalhe do seu atendimento. Escolha o corte, o cuidado com a barba, os serviços adicionais, o barbeiro e o melhor horário.
+                </p>
+            </div>
+
+            <!-- Builder Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left: Interactive Steps (Cols 8) -->
+                <div class="lg:col-span-8 space-y-10">
+
+                    <!-- STEP 1: HAIRSTYLE -->
+                    <div class="bg-brandCard p-6 sm:p-8 border border-brandBorder relative">
+                        <div class="flex items-center justify-between border-b border-brandBorder pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-none bg-brandBlue text-white font-bebas text-xl flex items-center justify-center">01</span>
+                                <h3 class="font-bebas text-2xl tracking-wide uppercase text-white">ESCOLHA O CORTE DE CABELO</h3>
+                            </div>
+                            <span class="text-xs text-brandYellow font-mono uppercase">* Obrigatório</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="haircut-options">
+                            <!-- JS Inject or static preset structure -->
+                            <div onclick="selectHaircut('skin-fade', 'Degradê na pele com taper', 45, '30 min')" class="option-card haircut-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="skin-fade">
+                                <div class="font-bebas text-xl text-white">DEGRADÊ NA PELE COM TAPER</div>
+                                <div class="text-xs text-gray-400 my-1">Transição suave começando do zero até a pele, com acabamento preciso.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$45</span>
+                                    <span class="text-gray-400 text-xs"><i class="fa-regular fa-clock"></i> 30m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectHaircut('textured-crop', 'Corte texturizado com franja', 40, '30 min')" class="option-card haircut-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="textured-crop">
+                                <div class="font-bebas text-xl text-white">CORTE TEXTURIZADO</div>
+                                <div class="text-xs text-gray-400 my-1">Corte moderno com topo texturizado e franja reta.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$40</span>
+                                    <span class="text-gray-400 text-xs"><i class="fa-regular fa-clock"></i> 30m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectHaircut('classic-pompadour', 'Pompadour clássico', 45, '35 min')" class="option-card haircut-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="classic-pompadour">
+                                <div class="font-bebas text-xl text-white">POMPADOUR CLÁSSICO</div>
+                                <div class="text-xs text-gray-400 my-1">Risco lateral clássico, topo trabalhado na tesoura e laterais bem alinhadas.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$45</span>
+                                    <span class="text-gray-400 text-xs"><i class="fa-regular fa-clock"></i> 35m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectHaircut('buzz-design', 'Corte raspado + desenho', 50, '40 min')" class="option-card haircut-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="buzz-design">
+                                <div class="font-bebas text-xl text-white">CORTE RASPADO + DESENHO</div>
+                                <div class="text-xs text-gray-400 my-1">Corte raspado uniforme com linhas personalizadas ou desenho à mão livre.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$50</span>
+                                    <span class="text-gray-400 text-xs"><i class="fa-regular fa-clock"></i> 40m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectHaircut('slick-back', 'Undercut com cabelo para trás', 42, '30 min')" class="option-card haircut-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="slick-back">
+                                <div class="font-bebas text-xl text-white">UNDERCUT COM CABELO PENTEADO PARA TRÁS</div>
+                                <div class="text-xs text-gray-400 my-1">Contraste marcante entre as laterais e o topo, com acabamento brilhante.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$42</span>
+                                    <span class="text-gray-400 text-xs"><i class="fa-regular fa-clock"></i> 30m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectHaircut('buzz-basic', 'Corte raspado clássico', 30, '20 min')" class="option-card haircut-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="buzz-basic">
+                                <div class="font-bebas text-xl text-white">CORTE RASPADO CLÁSSICO</div>
+                                <div class="text-xs text-gray-400 my-1">Máquina em uma única altura, com acabamento preciso na linha do cabelo.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$30</span>
+                                    <span class="text-gray-400 text-xs"><i class="fa-regular fa-clock"></i> 20m</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 2: BEARD & GROOMING -->
+                    <div class="bg-brandCard p-6 sm:p-8 border border-brandBorder">
+                        <div class="flex items-center justify-between border-b border-brandBorder pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-none bg-brandBlue text-white font-bebas text-xl flex items-center justify-center">02</span>
+                                <h3 class="font-bebas text-2xl tracking-wide uppercase text-white">BARBA E CUIDADOS FACIAIS</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 font-mono uppercase">Opcional</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="beard-options">
+                            <div onclick="selectBeard('no-beard', 'Sem serviço de barba', 0, '0 min')" class="option-card beard-item cursor-pointer p-4 bg-brandDark border-2 border-brandYellow transition-all relative active-selected" data-id="no-beard">
+                                <div class="font-bebas text-xl text-white">SEM SERVIÇO DE BARBA</div>
+                                <div class="text-xs text-gray-400 my-1">Somente corte de cabelo. Não inclui cuidados com a barba.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">$0</span>
+                                    <span class="text-gray-400 text-xs">0m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectBeard('crisp-lineup', 'Contorno preciso', 15, '15 min')" class="option-card beard-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="crisp-lineup">
+                                <div class="font-bebas text-xl text-white">CONTORNO PRECISO</div>
+                                <div class="text-xs text-gray-400 my-1">Alinhamento das linhas das bochechas e do pescoço com navalha.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">+$15</span>
+                                    <span class="text-gray-400 text-xs">15m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectBeard('beard-sculpt', 'Design completo de barba', 25, '20 min')" class="option-card beard-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="beard-sculpt">
+                                <div class="font-bebas text-xl text-white">DESIGN COMPLETO DE BARBA</div>
+                                <div class="text-xs text-gray-400 my-1">Ajuste do comprimento, desenho, contorno com navalha e balm hidratante.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">+$25</span>
+                                    <span class="text-gray-400 text-xs">20m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectBeard('hot-towel-shave', 'Barba com toalha quente', 30, '25 min')" class="option-card beard-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="hot-towel-shave">
+                                <div class="font-bebas text-xl text-white">BARBA COM TOALHA QUENTE</div>
+                                <div class="text-xs text-gray-400 my-1">Toalha quente com óleos essenciais, espuma morna e acabamento com navalha.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">+$30</span>
+                                    <span class="text-gray-400 text-xs">25m</span>
+                                </div>
+                            </div>
+
+                            <div onclick="selectBeard('charcoal-mask', 'Máscara facial de carvão', 20, '15 min')" class="option-card beard-item cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandYellow transition-all relative group" data-id="charcoal-mask">
+                                <div class="font-bebas text-xl text-white">MÁSCARA FACIAL DE CARVÃO</div>
+                                <div class="text-xs text-gray-400 my-1">Máscara de carvão para limpar os poros, remover cravos e suavizar a pele.</div>
+                                <div class="flex justify-between items-center mt-3 pt-2 border-t border-brandBorder/50 font-mono text-sm">
+                                    <span class="text-brandYellow font-bold">+$20</span>
+                                    <span class="text-gray-400 text-xs">15m</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: ADD-ONS & TREATMENTS -->
+                    <div class="bg-brandCard p-6 sm:p-8 border border-brandBorder">
+                        <div class="flex items-center justify-between border-b border-brandBorder pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-none bg-brandBlue text-white font-bebas text-xl flex items-center justify-center">03</span>
+                                <h3 class="font-bebas text-2xl tracking-wide uppercase text-white">ADICIONAIS E TRATAMENTOS VIP</h3>
+                            </div>
+                            <span class="text-xs text-gray-400 font-mono uppercase">Selecione vários</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandBlue flex items-start gap-3 transition-all">
+                                <input type="checkbox" onchange="toggleAddon('color-enhancement', 'Realce de cor e contorno', 15, '10 min', this)" class="mt-1 w-5 h-5 accent-brandYellow rounded-none">
+                                <div class="flex-1">
+                                    <div class="font-bebas text-lg text-white">REALCE DE COR E CONTORNO (+$15)</div>
+                                    <div class="text-xs text-gray-400">Coloração semipermanente aplicada com aerógrafo para destacar o contorno do cabelo.</div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandBlue flex items-start gap-3 transition-all">
+                                <input type="checkbox" onchange="toggleAddon('scalp-detox', 'Esfoliação e lavagem capilar', 15, '10 min', this)" class="mt-1 w-5 h-5 accent-brandYellow rounded-none">
+                                <div class="flex-1">
+                                    <div class="font-bebas text-lg text-white">ESFOLIAÇÃO E MASSAGEM CAPILAR (+$15)</div>
+                                    <div class="text-xs text-gray-400">Lavagem esfoliante com óleo de melaleuca e massagem relaxante na cabeça.</div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandBlue flex items-start gap-3 transition-all">
+                                <input type="checkbox" onchange="toggleAddon('matte-clay', 'Pomada efeito matte para levar', 22, '0 min', this)" class="mt-1 w-5 h-5 accent-brandYellow rounded-none">
+                                <div class="flex-1">
+                                    <div class="font-bebas text-lg text-white">POMADA EFEITO MATTE PARA LEVAR (+$22)</div>
+                                    <div class="text-xs text-gray-400">Nossa pomada exclusiva Cut Club, com fixação forte e acabamento matte.</div>
+                                </div>
+                            </label>
+
+                            <label class="cursor-pointer p-4 bg-brandDark border-2 border-brandBorder hover:border-brandBlue flex items-start gap-3 transition-all">
+                                <input type="checkbox" onchange="toggleAddon('black-mask-gold', 'Máscara para os olhos com ouro 24K', 12, '10 min', this)" class="mt-1 w-5 h-5 accent-brandYellow rounded-none">
+                                <div class="flex-1">
+                                    <div class="font-bebas text-lg text-white">HIDRATAÇÃO PARA OS OLHOS COM OURO 24K (+$12)</div>
+                                    <div class="text-xs text-gray-400">Adesivo calmante para a região dos olhos, para reduzir sinais de cansaço durante o corte.</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: CHOOSE BARBER & TIME -->
+                    <div class="bg-brandCard p-6 sm:p-8 border border-brandBorder">
+                        <div class="flex items-center justify-between border-b border-brandBorder pb-4 mb-6">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-none bg-brandBlue text-white font-bebas text-xl flex items-center justify-center">04</span>
+                                <h3 class="font-bebas text-2xl tracking-wide uppercase text-white">BARBEIRO E AGENDAMENTO</h3>
+                            </div>
+                            <span class="text-xs text-brandYellow font-mono uppercase">* Obrigatório</span>
+                        </div>
+
+                        <!-- Barber Selection Grid -->
+                        <div class="mb-8">
+                            <label class="block text-xs font-mono text-gray-400 uppercase mb-3">Escolha seu barbeiro:</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="barber-options">
+                                <div onclick="selectBarber('any', 'Primeiro barbeiro disponível')" class="barber-item cursor-pointer p-3 bg-brandDark border-2 border-brandYellow text-center hover:border-brandYellow transition-all active-selected" data-id="any">
+                                    <div class="w-12 h-12 rounded-full bg-brandBlue/30 border border-brandBlue mx-auto flex items-center justify-center font-bebas text-xl text-brandYellow mb-2">ANY</div>
+                                    <div class="font-bebas text-base leading-tight">PRIMEIRO DISPONÍVEL</div>
+                                    <div class="text-[10px] text-gray-400">Horário mais próximo</div>
+                                </div>
+
+                                <div onclick="selectBarber('alex', 'Alex The Fade God')" class="barber-item cursor-pointer p-3 bg-brandDark border-2 border-brandBorder text-center hover:border-brandYellow transition-all" data-id="alex">
+                                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto mb-2 border border-brandYellow">
+                                    <div class="font-bebas text-base leading-tight">ALEX "FADE GOD"</div>
+                                    <div class="text-[10px] text-gray-400">Especialista em degradê</div>
+                                </div>
+
+                                <div onclick="selectBarber('marcus', 'Marcus Blade Vance')" class="barber-item cursor-pointer p-3 bg-brandDark border-2 border-brandBorder text-center hover:border-brandYellow transition-all" data-id="marcus">
+                                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto mb-2 border border-brandBlue">
+                                    <div class="font-bebas text-base leading-tight">MARCUS "BLADE"</div>
+                                    <div class="text-[10px] text-gray-400">Navalha e design de barba</div>
+                                </div>
+
+                                <div onclick="selectBarber('leo', 'Leo Precision Chen')" class="barber-item cursor-pointer p-3 bg-brandDark border-2 border-brandBorder text-center hover:border-brandYellow transition-all" data-id="leo">
+                                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80" class="w-12 h-12 rounded-full object-cover mx-auto mb-2 border border-brandYellow">
+                                    <div class="font-bebas text-base leading-tight">LEO "PRECISION"</div>
+                                    <div class="text-[10px] text-gray-400">Desenhos e coloração</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Date & Time Slots -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-mono text-gray-400 uppercase mb-2">Escolha a data:</label>
+                                <input type="date" id="booking-date" class="w-full bg-brandDark border-2 border-brandBorder text-white px-4 py-2.5 font-mono text-sm focus:border-brandYellow focus:outline-none">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-mono text-gray-400 uppercase mb-2">Horário disponível:</label>
+                                <select id="booking-time" class="w-full bg-brandDark border-2 border-brandBorder text-white px-4 py-2.5 font-mono text-sm focus:border-brandYellow focus:outline-none">
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:30 PM">12:30 PM</option>
+                                    <option value="02:00 PM" selected>02:00 PM</option>
+                                    <option value="03:30 PM">03:30 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                    <option value="06:30 PM">06:30 PM</option>
+                                    <option value="07:15 PM">07:15 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right: Live Summary Card & Booking Form (Cols 4 Sticky) -->
+                <div class="lg:col-span-4 lg:sticky lg:top-24">
+                    <div class="bg-brandCard border-2 border-brandYellow p-6 shadow-neon-yellow">
+                        
+                        <div class="flex items-center justify-between border-b border-brandBorder pb-4 mb-4">
+                            <span class="font-bebas text-2xl text-brandYellow tracking-wider">RESUMO DO CORTE</span>
+                            <span class="text-xs font-mono bg-brandBlue text-white px-2 py-0.5 uppercase">Total atualizado</span>
+                        </div>
+
+                        <!-- Selected Items List -->
+                        <div class="space-y-3 font-mono text-xs border-b border-brandBorder pb-4 mb-4 min-h-[140px]" id="summary-list">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- Time & Barber Meta -->
+                        <div class="space-y-2 text-xs font-mono text-gray-300 bg-brandDark p-3 mb-6 border border-brandBorder">
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Duração estimada:</span>
+                                <span id="summary-duration" class="text-brandYellow font-bold">30 min</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Barbeiro:</span>
+                                <span id="summary-barber" class="text-white font-bold">Primeiro disponível</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-400">Data/horário:</span>
+                                <span id="summary-datetime" class="text-white font-bold">Hoje às 14:00</span>
+                            </div>
+                        </div>
+
+                        <!-- Price Total -->
+                        <div class="flex justify-between items-baseline mb-6 border-b border-brandBorder pb-4">
+                            <span class="font-bebas text-2xl text-white">TOTAL:</span>
+                            <span id="summary-price" class="font-bebas text-4xl text-brandYellow">$45</span>
+                        </div>
+
+                        <!-- Booking Input Fields -->
+                        <form id="order-form" onsubmit="handleBookingSubmit(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">Nome completo *</label>
+                                <input type="text" id="client-name" required placeholder="Ex.: João da Silva" class="w-full bg-brandDark border border-brandBorder text-white px-3 py-2 text-xs font-sans focus:border-brandYellow focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-mono text-gray-400 uppercase mb-1">Telefone (WhatsApp/SMS) *</label>
+                                <input type="tel" id="client-phone" required placeholder="(555) 019-2834" class="w-full bg-brandDark border border-brandBorder text-white px-3 py-2 text-xs font-sans focus:border-brandYellow focus:outline-none">
+                            </div>
+
+                            <button type="submit" class="w-full bg-brandYellow hover:bg-yellow-300 text-black font-bebas text-2xl py-3.5 tracking-wider uppercase transition-all shadow-sharp-blue transform hover:-translate-y-0.5 active:translate-y-0">
+                                CONFIRMAR AGENDAMENTO
+                            </button>
+                        </form>
+
+                        <p class="text-[10px] text-gray-400 text-center mt-3">
+                            <i class="fa-solid fa-lock text-brandYellow"></i> Confirmação imediata. O pagamento é feito na barbearia após o atendimento.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 3: SERVIÇOS E MENU PREÇOS -->
+    <section id="services" class="py-20 bg-brandDark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-brandBlue font-mono text-xs uppercase tracking-widest font-bold">// NOSSO CARDÁPIO</span>
+                    <h2 class="font-bebas text-5xl sm:text-6xl tracking-tight uppercase mt-1">
+                        SERVIÇOS E <span class="text-brandYellow">PREÇOS</span>
+                    </h2>
+                </div>
+
+                <!-- Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2 mt-4 md:mt-0 font-bebas text-lg">
+                    <button onclick="filterMenu('all')" class="menu-tab bg-brandYellow text-black px-4 py-1.5 uppercase transition-all" data-tab="all">TODOS</button>
+                    <button onclick="filterMenu('cuts')" class="menu-tab bg-brandCard border border-brandBorder text-gray-300 hover:text-white px-4 py-1.5 uppercase transition-all" data-tab="cuts">CORTES</button>
+                    <button onclick="filterMenu('beard')" class="menu-tab bg-brandCard border border-brandBorder text-gray-300 hover:text-white px-4 py-1.5 uppercase transition-all" data-tab="beard">BARBA E BARBEAR</button>
+                    <button onclick="filterMenu('combos')" class="menu-tab bg-brandCard border border-brandBorder text-gray-300 hover:text-white px-4 py-1.5 uppercase transition-all" data-tab="combos">COMBOS VIP</button>
+                </div>
+            </div>
+
+            <!-- Pricing Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-container">
+                
+                <!-- Item 1 -->
+                <div class="menu-card cuts bg-brandCard p-6 border border-brandBorder hover:border-brandBlue transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bebas text-2xl text-white group-hover:text-brandYellow transition-colors">DEGRADÊ EXCLUSIVO</h3>
+                            <span class="font-bebas text-2xl text-brandYellow">$45</span>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Degradê na pele ou taper com acabamento preciso na navalha e finalização com pomada.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-brandBorder/60">
+                        <span class="text-[11px] font-mono text-gray-400"><i class="fa-regular fa-clock"></i> 30 min</span>
+                        <a href="#builder" onclick="presetHaircut('skin-fade')" class="text-xs font-bold text-brandBlue hover:text-white uppercase tracking-wider flex items-center gap-1">
+                            Adicionar ao pedido <i class="fa-solid fa-plus text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-card cuts bg-brandCard p-6 border border-brandBorder hover:border-brandBlue transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bebas text-2xl text-white group-hover:text-brandYellow transition-colors">CORTE TEXTURIZADO COM FRANJA</h3>
+                            <span class="font-bebas text-2xl text-brandYellow">$40</span>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Corte urbano moderno, topo bem texturizado e degradê baixo na pele.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-brandBorder/60">
+                        <span class="text-[11px] font-mono text-gray-400"><i class="fa-regular fa-clock"></i> 30 min</span>
+                        <a href="#builder" onclick="presetHaircut('textured-crop')" class="text-xs font-bold text-brandBlue hover:text-white uppercase tracking-wider flex items-center gap-1">
+                            Adicionar ao pedido <i class="fa-solid fa-plus text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-card beard bg-brandCard p-6 border border-brandBorder hover:border-brandBlue transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bebas text-2xl text-white group-hover:text-brandYellow transition-colors">BARBA REAL COM TOALHA QUENTE</h3>
+                            <span class="font-bebas text-2xl text-brandYellow">$35</span>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Vapor com toalhas e óleos essenciais, espuma cremosa, barbear com navalha e loção pós-barba refrescante.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-brandBorder/60">
+                        <span class="text-[11px] font-mono text-gray-400"><i class="fa-regular fa-clock"></i> 30 min</span>
+                        <a href="#builder" onclick="presetBeard('hot-towel-shave')" class="text-xs font-bold text-brandBlue hover:text-white uppercase tracking-wider flex items-center gap-1">
+                            Adicionar ao pedido <i class="fa-solid fa-plus text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-card beard bg-brandCard p-6 border border-brandBorder hover:border-brandBlue transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bebas text-2xl text-white group-hover:text-brandYellow transition-colors">DESIGN E CONTORNO DE BARBA</h3>
+                            <span class="font-bebas text-2xl text-brandYellow">$30</span>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Ajuste completo do comprimento, desenho e alinhamento preciso das linhas com navalha.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-brandBorder/60">
+                        <span class="text-[11px] font-mono text-gray-400"><i class="fa-regular fa-clock"></i> 20 min</span>
+                        <a href="#builder" onclick="presetBeard('beard-sculpt')" class="text-xs font-bold text-brandBlue hover:text-white uppercase tracking-wider flex items-center gap-1">
+                            Adicionar ao pedido <i class="fa-solid fa-plus text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 5 -->
+                <div class="menu-card combos bg-brandCard p-6 border-2 border-brandYellow hover:border-brandYellow transition-all flex flex-col justify-between group relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brandYellow text-black text-[10px] font-bold font-mono px-3 py-1 uppercase">
+                        MAIS POPULAR
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-start mb-2 mt-2">
+                            <h3 class="font-bebas text-2xl text-white group-hover:text-brandYellow transition-colors">EXPERIÊNCIA VIP CUT CLUB</h3>
+                            <span class="font-bebas text-3xl text-brandYellow">$75</span>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Corte exclusivo + design completo de barba + tratamento com toalha quente + lavagem e massagem capilar.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-brandBorder/60">
+                        <span class="text-[11px] font-mono text-gray-400"><i class="fa-regular fa-clock"></i> 55 min</span>
+                        <a href="#builder" class="text-xs font-bold text-black bg-brandYellow px-3 py-1 uppercase tracking-wider hover:bg-white transition-colors">
+                            AGENDAR VIP
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Item 6 -->
+                <div class="menu-card combos bg-brandCard p-6 border border-brandBorder hover:border-brandBlue transition-all flex flex-col justify-between group">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bebas text-2xl text-white group-hover:text-brandYellow transition-colors">DUPLA DINÂMICA: PAI E FILHO</h3>
+                            <span class="font-bebas text-2xl text-brandYellow">$70</span>
+                        </div>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Dois cortes simultâneos com barbeiros profissionais + bebidas cortesia no lounge.</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-4 border-t border-brandBorder/60">
+                        <span class="text-[11px] font-mono text-gray-400"><i class="fa-regular fa-clock"></i> 45 min</span>
+                        <a href="#builder" class="text-xs font-bold text-brandBlue hover:text-white uppercase tracking-wider flex items-center gap-1">
+                            Adicionar ao pedido <i class="fa-solid fa-plus text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: CONHEÇA OS TEAM / BARBEIROS -->
+    <section id="barbers" class="py-20 bg-black border-t border-brandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brandYellow font-mono text-xs uppercase tracking-widest font-bold">// NOSSOS PROFISSIONAIS</span>
+                <h2 class="font-bebas text-5xl sm:text-6xl tracking-tight uppercase mt-1">
+                    CONHEÇA OS <span class="text-brandBlue">BARBEIROS</span>
+                </h2>
+                <p class="text-gray-400 text-sm mt-2">Profissionais licenciados com décadas de experiência combinada em cortes urbanos de alta precisão.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Barber 1 -->
+                <div class="bg-brandCard border border-brandBorder group hover:border-brandYellow transition-all duration-300">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" 
+                             alt="Alex Fade God" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute bottom-3 left-3 bg-brandYellow text-black font-mono text-[10px] font-bold px-2.5 py-1 uppercase">
+                            MAIS DE 10 ANOS DE EXPERIÊNCIA
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="font-bebas text-3xl text-white">ALEX "THE FADE GOD"</h3>
+                            <a href="https://instagram.com" target="_blank" class="text-brandYellow text-sm hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                        <p class="text-xs text-brandBlue font-mono uppercase mb-3">Especialidade: degradês e desenhos livres</p>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Com formação em Londres e Nova York, Alex é conhecido por seus degradês precisos e cortes de estilo.</p>
+                        <a href="#builder" onclick="selectBarber('alex', 'Alex The Fade God')" class="inline-block w-full text-center bg-brandDark border border-brandBorder hover:border-brandYellow text-white font-bebas text-xl py-2 tracking-wider uppercase transition-colors">
+                            AGENDAR COM ALEX
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Barber 2 -->
+                <div class="bg-brandCard border border-brandBorder group hover:border-brandYellow transition-all duration-300">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80" 
+                             alt="Marcus Vance" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute bottom-3 left-3 bg-brandYellow text-black font-mono text-[10px] font-bold px-2.5 py-1 uppercase">
+                            8 ANOS DE EXPERIÊNCIA
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="font-bebas text-3xl text-white">MARCUS "BLADE" VANCE</h3>
+                            <a href="https://instagram.com" target="_blank" class="text-brandYellow text-sm hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                        <p class="text-xs text-brandBlue font-mono uppercase mb-3">Especialidade: navalha tradicional e design de barba</p>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Especialista em barbear com toalha quente e navalha, além de transformações completas de barba com detalhes precisos.</p>
+                        <a href="#builder" onclick="selectBarber('marcus', 'Marcus Blade Vance')" class="inline-block w-full text-center bg-brandDark border border-brandBorder hover:border-brandYellow text-white font-bebas text-xl py-2 tracking-wider uppercase transition-colors">
+                            AGENDAR COM MARCUS
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Barber 3 -->
+                <div class="bg-brandCard border border-brandBorder group hover:border-brandYellow transition-all duration-300">
+                    <div class="relative overflow-hidden h-80">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80" 
+                             alt="Leo Chen" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute bottom-3 left-3 bg-brandYellow text-black font-mono text-[10px] font-bold px-2.5 py-1 uppercase">
+                            7 ANOS DE EXPERIÊNCIA
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-baseline mb-1">
+                            <h3 class="font-bebas text-3xl text-white">LEO "PRECISION" CHEN</h3>
+                            <a href="https://instagram.com" target="_blank" class="text-brandYellow text-sm hover:text-white"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                        <p class="text-xs text-brandBlue font-mono uppercase mb-3">Especialidade: cortes texturizados e arte com cores</p>
+                        <p class="text-gray-400 text-xs leading-relaxed mb-4">Combina tendências urbanas com linhas geométricas precisas e colorações criativas.</p>
+                        <a href="#builder" onclick="selectBarber('leo', 'Leo Precision Chen')" class="inline-block w-full text-center bg-brandDark border border-brandBorder hover:border-brandYellow text-white font-bebas text-xl py-2 tracking-wider uppercase transition-colors">
+                            AGENDAR COM LEO
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 5: GALLERY & CULTURE -->
+    <section id="gallery" class="py-20 bg-brandDark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-brandBlue font-mono text-xs uppercase tracking-widest font-bold">// NOSSO TRABALHO</span>
+                <h2 class="font-bebas text-5xl sm:text-6xl tracking-tight uppercase mt-1">
+                    CORTES IMPECÁVEIS E <span class="text-brandYellow">CULTURA URBANA</span>
+                </h2>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid">
+                
+                <div class="relative overflow-hidden group cursor-pointer h-64 border border-brandBorder" onclick="openLightbox('https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=1200&q=80', 'Skin Fade Sharp Finish')">
+                    <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+                    <div class="absolute inset-0 bg-brandBlue/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+                        <div>
+                            <p class="font-bebas text-2xl text-white">DEGRADÊ E BARBA</p>
+                            <p class="text-xs font-mono text-brandYellow">Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative overflow-hidden group cursor-pointer h-64 border border-brandBorder" onclick="openLightbox('https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=1200&q=80', 'Razor Beard Detailing')">
+                    <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+                    <div class="absolute inset-0 bg-brandBlue/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+                        <div>
+                            <p class="font-bebas text-2xl text-white">BARBA COM ACABAMENTO NA NAVALHA</p>
+                            <p class="text-xs font-mono text-brandYellow">Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative overflow-hidden group cursor-pointer h-64 border border-brandBorder" onclick="openLightbox('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80', 'Shop Lounge Culture')">
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+                    <div class="absolute inset-0 bg-brandBlue/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+                        <div>
+                            <p class="font-bebas text-2xl text-white">LOUNGE E MÚSICA</p>
+                            <p class="text-xs font-mono text-brandYellow">Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative overflow-hidden group cursor-pointer h-64 border border-brandBorder" onclick="openLightbox('https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=1200&q=80', 'Hot Towel Treatment')">
+                    <img src="https://images.unsplash.com/photo-1512690459411-b9245aed614b?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-500">
+                    <div class="absolute inset-0 bg-brandBlue/70 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center p-4 text-center">
+                        <div>
+                            <p class="font-bebas text-2xl text-white">TRATAMENTO COM TOALHA QUENTE</p>
+                            <p class="text-xs font-mono text-brandYellow">Clique para ampliar</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- GALLERY LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 hidden">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl hover:text-brandYellow">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full text-center">
+            <img id="lightbox-img" src="" class="max-h-[80vh] mx-auto border-2 border-brandYellow object-contain">
+            <p id="lightbox-caption" class="font-bebas text-2xl text-brandYellow mt-4 tracking-wider"></p>
+        </div>
+    </div>
+
+    <!-- SECTION 6: REVIEWS & COMMUNITY -->
+    <section id="reviews" class="py-20 bg-black border-t border-brandBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brandYellow font-mono text-xs uppercase tracking-widest font-bold">// DEPOIMENTOS DE CLIENTES</span>
+                <h2 class="font-bebas text-5xl sm:text-6xl tracking-tight uppercase mt-1">
+                    <span class="text-brandBlue">OPINIÕES REAIS</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <div class="bg-brandCard p-6 border border-brandBorder relative">
+                    <div class="text-brandYellow text-sm space-x-1 mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic leading-relaxed mb-6">
+                        "Sem dúvida, o degradê mais bem feito de Nova York. Alex deixou o contorno do meu cabelo perfeito antes da gravação do meu videoclipe. A playlist de hip-hop e o clima do lugar são incomparáveis."
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-brandBorder/60 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bebas text-xl flex items-center justify-center">JD</div>
+                        <div>
+                            <div class="font-bebas text-lg text-white leading-none">JAYLEN D.</div>
+                            <div class="text-[10px] text-gray-400 font-mono">SoHo, Nova York • Cliente verificado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brandCard p-6 border border-brandBorder relative">
+                    <div class="text-brandYellow text-sm space-x-1 mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic leading-relaxed mb-6">
+                        "O sistema de agendamento online facilitou muito a personalização do meu corte e da barba. Cheguei e fui direto para a cadeira do Marcus, sem espera. Atendimento cinco estrelas."
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-brandBorder/60 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brandYellow text-black font-bebas text-xl flex items-center justify-center">TM</div>
+                        <div>
+                            <div class="font-bebas text-lg text-white leading-none">TYRONE M.</div>
+                            <div class="text-[10px] text-gray-400 font-mono">Brooklyn, Nova York • Cliente verificado</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-brandCard p-6 border border-brandBorder relative">
+                    <div class="text-brandYellow text-sm space-x-1 mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 text-sm italic leading-relaxed mb-6">
+                        "Trouxe meu filho para cortar o cabelo antes da volta às aulas. Leo é um gênio nos desenhos. O ambiente é acolhedor, estiloso e supermoderno."
+                    </p>
+                    <div class="flex items-center gap-3 border-t border-brandBorder/60 pt-4">
+                        <div class="w-10 h-10 rounded-full bg-brandBlue text-white font-bebas text-xl flex items-center justify-center">CR</div>
+                        <div>
+                            <div class="font-bebas text-lg text-white leading-none">CARLOS R.</div>
+                            <div class="text-[10px] text-gray-400 font-mono">Manhattan, Nova York • Cliente verificado</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 7: LOCATION, HOURS & LOUNGE AMENITIES -->
+    <section id="location" class="py-20 bg-brandDark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <div class="lg:col-span-6 space-y-6">
+                    <span class="text-brandBlue font-mono text-xs uppercase tracking-widest font-bold">// ENCONTRE-NOS EM SOHO</span>
+                    <h2 class="font-bebas text-5xl sm:text-6xl tracking-tight uppercase">
+                        A BARBEARIA E <span class="text-brandYellow">LOUNGE</span>
+                    </h2>
+                    <p class="text-gray-300 text-sm leading-relaxed">
+                        Estamos no coração de SoHo, em Manhattan. Passe para renovar o visual, jogar NBA 2K no nosso espaço com PS5 ou aproveitar uma bebida gelada por nossa conta.
+                    </p>
+
+                    <!-- Location details -->
+                    <div class="space-y-4 font-mono text-xs pt-2">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-brandYellow text-base mt-0.5"></i>
+                            <div>
+                                <span class="text-white font-bold block">742 BROADWAY AVE, SOHO</span>
+                                <span class="text-gray-400">NEW YORK, NY 10003</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-brandYellow text-base"></i>
+                            <span class="text-white">(212) 555-0199</span>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-brandYellow text-base"></i>
+                            <span class="text-white">BOOKINGS@THECUTCLUB.COM</span>
+                        </div>
+                    </div>
+
+                    <!-- Opening Hours Table -->
+                    <div class="bg-brandCard p-5 border border-brandBorder space-y-2 font-mono text-xs">
+                        <div class="font-bebas text-lg text-brandYellow tracking-wider mb-2 uppercase border-b border-brandBorder pb-1">HORÁRIO DE FUNCIONAMENTO</div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>SEGUNDA A SEXTA</span>
+                            <span class="text-white font-bold">9:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>SÁBADO</span>
+                            <span class="text-white font-bold">8:30 AM - 8:00 PM</span>
+                        </div>
+                        <div class="flex justify-between text-gray-300">
+                            <span>DOMINGO</span>
+                            <span class="text-white font-bold">10:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+
+                    <!-- Amenities Tags -->
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <span class="bg-brandDark border border-brandBorder text-gray-300 text-[11px] font-mono px-3 py-1 uppercase"><i class="fa-solid fa-mug-hot text-brandYellow"></i> Café expresso</span>
+                        <span class="bg-brandDark border border-brandBorder text-gray-300 text-[11px] font-mono px-3 py-1 uppercase"><i class="fa-solid fa-beer-mug-empty text-brandYellow"></i> Cerveja artesanal</span>
+                        <span class="bg-brandDark border border-brandBorder text-gray-300 text-[11px] font-mono px-3 py-1 uppercase"><i class="fa-solid fa-gamepad text-brandYellow"></i> Jogos no PS5</span>
+                        <span class="bg-brandDark border border-brandBorder text-gray-300 text-[11px] font-mono px-3 py-1 uppercase"><i class="fa-solid fa-wifi text-brandYellow"></i> Wi-Fi de alta velocidade</span>
+                    </div>
+                </div>
+
+                <!-- Map Box -->
+                <div class="lg:col-span-6">
+                    <div class="bg-brandCard p-2 border-2 border-brandBorder relative">
+                        <div class="w-full h-[400px] bg-neutral-900 relative overflow-hidden flex flex-col items-center justify-center text-center p-6 bg-grid-pattern">
+                            <i class="fa-solid fa-map-location-dot text-6xl text-brandBlue mb-4"></i>
+                            <h3 class="font-bebas text-3xl text-white">SOHO, MANHATTAN // NYC</h3>
+                            <p class="text-xs text-gray-400 max-w-sm mt-1">Duas quadras ao sul do Washington Square Park. Linhas de metrô N/R/W/6 próximas à estação Prince St.</p>
+                            
+                            <a href="https://maps.google.com" target="_blank" class="mt-6 bg-brandYellow text-black font-bebas text-lg px-6 py-2.5 uppercase tracking-wider shadow-sharp-blue hover:bg-white transition-colors">
+                                ABRIR NO GOOGLE MAPS
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SECTION 8: FOOTER -->
+    <footer class="bg-black border-t border-brandBorder py-12 text-gray-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-brandBorder">
+                
+                <!-- Col 1: Brand -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2">
+                        <div class="bg-brandBlue text-white p-2 font-bebas text-xl">TC</div>
+                        <span class="font-bebas text-3xl text-white tracking-wider">THE CUT CLUB</span>
+                    </div>
+                    <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
+                        Uma experiência de barbearia urbana de referência em SoHo. A cultura streetwear moderna encontra a excelência dos cuidados tradicionais com precisão.
+                    </p>
+                    <div class="flex gap-4 text-xl text-white pt-2">
+                        <a href="#" class="hover:text-brandYellow"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="hover:text-brandYellow"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="#" class="hover:text-brandYellow"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" class="hover:text-brandYellow"><i class="fa-brands fa-spotify"></i></a>
+                    </div>
+                </div>
+
+                <!-- Col 2: Navigation -->
+                <div class="md:col-span-3 space-y-2 text-xs font-mono">
+                    <div class="font-bebas text-lg text-white tracking-wider mb-2">LINKS RÁPIDOS</div>
+                    <div><a href="#hero" class="hover:text-brandYellow">Página inicial</a></div>
+                    <div><a href="#builder" class="hover:text-brandYellow text-brandYellow">Personalize seu corte</a></div>
+                    <div><a href="#services" class="hover:text-brandYellow">Serviços e preços</a></div>
+                    <div><a href="#barbers" class="hover:text-brandYellow">Barbeiros profissionais</a></div>
+                    <div><a href="#location" class="hover:text-brandYellow">Localização e horários</a></div>
+                </div>
+
+                <!-- Col 3: VIP Newsletter -->
+                <div class="md:col-span-4 space-y-3">
+                    <div class="font-bebas text-xl text-white tracking-wider">ASSINE NOSSA NEWSLETTER</div>
+                    <p class="text-xs text-gray-400">Ganhe 10% de desconto no primeiro agendamento online e receba convites exclusivos para eventos no lounge.</p>
+                    
+                    <form onsubmit="handleNewsletter(event)" class="flex gap-2">
+                        <input type="email" required placeholder="Digite seu e-mail" class="bg-brandDark border border-brandBorder text-white px-3 py-2 text-xs w-full focus:border-brandYellow focus:outline-none">
+                        <button type="submit" class="bg-brandYellow text-black font-bebas px-4 text-lg uppercase tracking-wider hover:bg-white transition-colors">
+                            ASSINAR
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright & Back to Top -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs font-mono gap-4">
+                <div>© 2026 THE CUT CLUB LLC. TODOS OS DIREITOS RESERVADOS.</div>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-brandYellow hover:underline flex items-center gap-1">
+                    VOLTAR AO TOPO <i class="fa-solid fa-arrow-up"></i>
+                </button>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- SUCCESS BOOKING MODAL -->
+    <div id="booking-success-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="bg-brandCard border-2 border-brandYellow p-8 max-w-md w-full text-center relative shadow-neon-yellow">
+            <div class="w-16 h-16 bg-brandYellow text-black rounded-full flex items-center justify-center text-3xl mx-auto mb-4 font-bold">
+                ✓
+            </div>
+            <h3 class="font-bebas text-4xl text-white tracking-wider mb-2">AGENDAMENTO CONFIRMADO!</h3>
+            <p class="text-xs text-gray-300 font-mono mb-6 leading-relaxed">
+                Seu corte foi reservado. Uma mensagem SMS de confirmação com os detalhes e um link para adicionar ao Google Agenda foi enviada para seu telefone.
+            </p>
+
+            <div class="bg-brandDark p-4 text-left font-mono text-xs space-y-2 mb-6 border border-brandBorder">
+                <div class="flex justify-between"><span class="text-gray-400">Cliente:</span> <span id="modal-client" class="text-white font-bold">--</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Barbeiro:</span> <span id="modal-barber" class="text-white font-bold">--</span></div>
+                <div class="flex justify-between"><span class="text-gray-400">Horário:</span> <span id="modal-time" class="text-white font-bold">--</span></div>
+                <div class="flex justify-between border-t border-brandBorder pt-2"><span class="text-gray-400">Total:</span> <span id="modal-total" class="text-brandYellow font-bold">--</span></div>
+            </div>
+
+            <button onclick="closeSuccessModal()" class="w-full bg-brandYellow text-black font-bebas text-2xl py-3 uppercase tracking-wider hover:bg-white transition-colors">
+                PRONTO // ATÉ A PRÓXIMA
+            </button>
+        </div>
+    </div>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State Management for Interactive Order Builder
+        const state = {
+            haircut: { id: 'skin-fade', name: 'Degradê na pele com taper', price: 45, duration: 30 },
+            beard: { id: 'no-beard', name: 'Sem serviço de barba', price: 0, duration: 0 },
+            addons: [], // Array of { id, name, price, duration }
+            barber: { id: 'any', name: 'Primeiro barbeiro disponível' },
+            date: new Date().toISOString().split('T')[0],
+            time: '02:00 PM'
+        };
+
+        // Initialize Page & Event Listeners
+        window.addEventListener('DOMContentLoaded', () => {
+            // Set default date input value to today
+            const dateInput = document.getElementById('booking-date');
+            if (dateInput) {
+                dateInput.value = state.date;
+                dateInput.addEventListener('change', (e) => {
+                    state.date = e.target.value;
+                    updateSummary();
+                });
+            }
+
+            const timeInput = document.getElementById('booking-time');
+            if (timeInput) {
+                timeInput.addEventListener('change', (e) => {
+                    state.time = e.target.value;
+                    updateSummary();
+                });
+            }
+
+            // Mobile menu toggle
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                document.querySelectorAll('.mobile-link').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // Render default summary
+            updateSummary();
+            checkShopStatus();
+        });
+
+        // Check if shop is open based on hour (9AM - 8PM)
+        function checkShopStatus() {
+            const now = new Date();
+            const hour = now.getHours();
+            const badge = document.getElementById('header-status-badge');
+            if (badge) {
+                if (hour >= 9 && hour < 20) {
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span><span>ABERTO AGORA</span>`;
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 border border-green-500/30 bg-green-500/10 text-green-400";
+                } else {
+                    badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span><span>CLOSED NOW</span>`;
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-2 border border-red-500/30 bg-red-500/10 text-red-400";
+                }
+            }
+        }
+
+        // Haircut Selection
+        function selectHaircut(id, name, price, durationStr) {
+            const duration = parseInt(durationStr);
+            state.haircut = { id, name, price, duration };
+            
+            // UI toggle active border
+            document.querySelectorAll('.haircut-item').forEach(el => {
+                if (el.getAttribute('data-id') === id) {
+                    el.classList.add('border-brandYellow', 'active-selected');
+                    el.classList.remove('border-brandBorder');
+                } else {
+                    el.classList.remove('border-brandYellow', 'active-selected');
+                    el.classList.add('border-brandBorder');
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Preset Haircut from Menu Section click
+        function presetHaircut(id) {
+            const card = document.querySelector(`.haircut-item[data-id="${id}"]`);
+            if (card) {
+                card.click();
+            }
+        }
+
+        // Beard Selection
+        function selectBeard(id, name, price, durationStr) {
+            const duration = parseInt(durationStr);
+            state.beard = { id, name, price, duration };
+
+            document.querySelectorAll('.beard-item').forEach(el => {
+                if (el.getAttribute('data-id') === id) {
+                    el.classList.add('border-brandYellow', 'active-selected');
+                    el.classList.remove('border-brandBorder');
+                } else {
+                    el.classList.remove('border-brandYellow', 'active-selected');
+                    el.classList.add('border-brandBorder');
+                }
+            });
+
+            updateSummary();
+        }
+
+        function presetBeard(id) {
+            const card = document.querySelector(`.beard-item[data-id="${id}"]`);
+            if (card) {
+                card.click();
+            }
+        }
+
+        // Addon Checkbox Toggle
+        function toggleAddon(id, name, price, durationStr, checkbox) {
+            const duration = parseInt(durationStr);
+            if (checkbox.checked) {
+                state.addons.push({ id, name, price, duration });
+            } else {
+                state.addons = state.addons.filter(item => item.id !== id);
+            }
+            updateSummary();
+        }
+
+        // Barber Selection
+        function selectBarber(id, name) {
+            state.barber = { id, name };
+
+            document.querySelectorAll('.barber-item').forEach(el => {
+                if (el.getAttribute('data-id') === id) {
+                    el.classList.add('border-brandYellow', 'active-selected');
+                    el.classList.remove('border-brandBorder');
+                } else {
+                    el.classList.remove('border-brandYellow', 'active-selected');
+                    el.classList.add('border-brandBorder');
+                }
+            });
+
+            updateSummary();
+        }
+
+        // Update Dynamic Live Summary Card
+        function updateSummary() {
+            const summaryList = document.getElementById('summary-list');
+            const summaryPrice = document.getElementById('summary-price');
+            const summaryDuration = document.getElementById('summary-duration');
+            const summaryBarber = document.getElementById('summary-barber');
+            const summaryDatetime = document.getElementById('summary-datetime');
+
+            let totalPrice = state.haircut.price + state.beard.price;
+            let totalDuration = state.haircut.duration + state.beard.duration;
+
+            let html = `
+                <div class="flex justify-between text-white">
+                    <span>• ${state.haircut.name}</span>
+                    <span class="text-brandYellow">$${state.haircut.price}</span>
+                </div>
+            `;
+
+            if (state.beard.price > 0 || state.beard.id !== 'no-beard') {
+                html += `
+                    <div class="flex justify-between text-white">
+                        <span>• ${state.beard.name}</span>
+                        <span class="text-brandYellow">+$${state.beard.price}</span>
+                    </div>
+                `;
+            }
+
+            state.addons.forEach(addon => {
+                totalPrice += addon.price;
+                totalDuration += addon.duration;
+                html += `
+                    <div class="flex justify-between text-gray-300">
+                        <span>• ${addon.name}</span>
+                        <span class="text-brandYellow">+$${addon.price}</span>
+                    </div>
+                `;
+            });
+
+            if (summaryList) summaryList.innerHTML = html;
+            if (summaryPrice) summaryPrice.textContent = `$${totalPrice}`;
+            if (summaryDuration) summaryDuration.textContent = `${totalDuration} min`;
+            if (summaryBarber) summaryBarber.textContent = state.barber.name;
+            
+            // Format Date
+            const formattedDate = state.date ? new Date(state.date + 'T00:00:00').toLocaleDateString('pt-BR', { month: 'short', day: 'numeric' }) : 'Hoje';
+            if (summaryDatetime) summaryDatetime.textContent = `${formattedDate} @ ${state.time}`;
+        }
+
+        // Handle Booking Submission
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const clientName = document.getElementById('client-name').value;
+            const clientPhone = document.getElementById('client-phone').value;
+
+            if (!clientName || !clientPhone) {
+                alert('Por favor, informe seu nome e telefone.');
+                return;
+            }
+
+            let totalPrice = state.haircut.price + state.beard.price;
+            state.addons.forEach(a => totalPrice += a.price);
+
+            // Populate Modal
+            document.getElementById('modal-client').textContent = clientName;
+            document.getElementById('modal-barber').textContent = state.barber.name;
+            document.getElementById('modal-time').textContent = `${state.date} @ ${state.time}`;
+            document.getElementById('modal-total').textContent = `$${totalPrice}`;
+
+            // Show Modal
+            document.getElementById('booking-success-modal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('booking-success-modal').classList.add('hidden');
+        }
+
+        // Filter Menu Services
+        function filterMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const tabs = document.querySelectorAll('.menu-tab');
+
+            tabs.forEach(tab => {
+                if (tab.getAttribute('data-tab') === category) {
+                    tab.className = "menu-tab bg-brandYellow text-black px-4 py-1.5 uppercase transition-all";
+                } else {
+                    tab.className = "menu-tab bg-brandCard border border-brandBorder text-gray-300 hover:text-white px-4 py-1.5 uppercase transition-all";
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.classList.contains(category)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Lightbox Gallery
+        function openLightbox(imgSrc, caption) {
+            document.getElementById('lightbox-img').src = imgSrc;
+            document.getElementById('lightbox-caption').textContent = caption;
+            document.getElementById('lightbox-modal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        // Newsletter Form
+        function handleNewsletter(e) {
+            e.preventDefault();
+            alert('Boas-vindas ao clube! Confira sua caixa de entrada para receber seu cupom de 10% de desconto.');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
